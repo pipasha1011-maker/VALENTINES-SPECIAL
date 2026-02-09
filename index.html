@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:Arial, sans-serif;
+}
+
+#dayText{
+  font-size:22px;
+  color:#fff;
+  margin-bottom:30px;
+  text-align:center;
+  max-width:80%;
+  white-space:pre-line; /* IMPORTANT for line breaks */
+}
+
+.buttons{
+  display:flex;
+  gap:20px;
+}
+
+button{
+  padding:12px 28px;
+  font-size:20px;
+  border:none;
+  border-radius:10px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.yes-button{
+  background:#ff4d6d;
+  color:white;
+}
+
+.no-button{
+  background:#222;
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<p id="dayText">Will you be my Valentine? 💖</p>
+
+<div class="buttons">
+  <button class="yes-button" onclick="handleYesClick()">Yes ❤️</button>
+  <button class="no-button" onclick="handleNoClick()">No 😢</button>
+</div>
+
+<script>
+let dayIndex = 0;
+let messageIndex = 0;
+
+const days = [
+  "🌹 Rose Day – This rose carries my love for you",
+  "💍 Propose Day – I choose you today and always",
+  "🍫 Chocolate Day – Life is sweeter with you",
+  "🧸 Teddy Day – My arms are your forever home",
+  "🤝 Promise Day – I promise to stand by you",
+  "🤗 Hug Day – One hug from you heals everything",
+  "💋 Kiss Day – Your kiss is my favorite magic",
+  "Now Its a ❤️ Valentine’s Day – You are my forever Valentine"
+];
+
+const finalMessage =
+"Hope,I'm Make Your heart Smile & You make my world brighter every day 💖\n\n" +
+"This Valentine's gift is just a small way to show how much I adore you.\n\n" +
+"Love you forever Thangoo 😻😘🧿";
+
+const noMessages = [
+  "Are you sure? 😢",
+  "Think again 💔",
+  "Pleaseeee 🥺",
+  "Don’t break my heart 😭",
+  "Last chance 😳"
+];
+
+function handleNoClick(){
+  const noBtn = document.querySelector(".no-button");
+  const yesBtn = document.querySelector(".yes-button");
+
+  noBtn.innerText = noMessages[messageIndex];
+  messageIndex = (messageIndex + 1) % noMessages.length;
+
+  let size = parseFloat(window.getComputedStyle(yesBtn).fontSize);
+  yesBtn.style.fontSize = (size * 1.3) + "px";
+}
+
+function handleYesClick(){
+  const text = document.getElementById("dayText");
+
+  if(dayIndex < days.length){
+    text.innerText = days[dayIndex];
+    dayIndex++;
+  } else {
+    text.innerText = finalMessage;
+    document.querySelector(".no-button").style.display = "none";
+  }
+
+  document.querySelector(".no-button").innerText = "No 😢";
+  document.querySelector(".yes-button").style.fontSize = "20px";
+  messageIndex = 0;
+}
+</script>
+
+</body>
+</htm
